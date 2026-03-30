@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Love Cafe | Vibe-Sync</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --lilly: #EFEDDE; --tunis: #B86733; --green: #8E9164; --floor: #333333;
+        }
+        body { font-family: 'Space Grotesk', sans-serif; transition: all 0.8s ease; }
+        .day-mode { background-color: var(--lilly); color: var(--floor); }
+        .night-mode { background-color: #1a1a1a; color: var(--lilly); }
+        .card { backdrop-filter: blur(10px); border: 1px solid rgba(184, 103, 51, 0.1); }
+    </style>
+</head>
+<body class="day-mode pb-20 antialiased" id="main-body">
+
+    <header class="pt-16 px-8 mb-10">
+        <div class="flex justify-between items-start">
+            <div>
+                <h1 class="text-6xl font-extrabold tracking-tighter uppercase italic leading-none mb-2">ONE LOVE</h1>
+                <p id="location-tag" class="text-sm tracking-[0.4em] uppercase font-bold opacity-60">Ella & Arugam Bay</p>
+            </div>
+            <div id="vibe-icon" class="p-4 rounded-full bg-white/50 shadow-sm">
+                <i data-lucide="sun" class="w-8 h-8 text-tunis"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-6 space-y-6">
+        
+        <section class="bg-white/80 p-8 rounded-[2.5rem] shadow-xl card">
+            <h2 class="text-xs font-black uppercase tracking-widest opacity-50 mb-4">Current Vibe</h2>
+            <div class="flex items-center justify-between">
+                <div class="space-y-1">
+                    <p id="vibe-status" class="text-3xl font-bold italic uppercase">Coffee & Chill</p>
+                    <p class="flex items-center gap-2 text-sm font-bold text-green-600">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Starlink: 150Mbps
+                    </p>
+                </div>
+                <div class="text-right">
+                    <span class="text-4xl font-black text-tunis">92%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-tunis text-white p-8 rounded-[2.5rem] relative overflow-hidden shadow-2xl">
+            <div class="relative z-10">
+                <h3 class="text-xs font-black uppercase tracking-widest mb-2 opacity-80">The Cloud-to-Coast Passport</h3>
+                <p class="text-3xl font-bold italic leading-tight uppercase">Visit Ella & Arugam Bay<br>for a Free Smoothie</p>
+                <button class="mt-6 bg-white text-tunis px-6 py-3 rounded-full font-black text-xs uppercase tracking-tighter shadow-lg">
+                    Claim Digital Stamp
+                </button>
+            </div>
+            <i data-lucide="map" class="absolute -right-8 -bottom-8 w-40 h-40 opacity-10"></i>
+        </section>
+
+        <div class="grid grid-cols-2 gap-4">
+            <a href="https://wa.me/YOUR_NUMBER?text=Order%20Now" class="bg-white p-6 rounded-[2rem] shadow-lg flex flex-col items-center gap-3 border border-slate-100">
+                <i data-lucide="shopping-bag" class="text-tunis"></i>
+                <span class="font-black uppercase text-xs tracking-widest">Order Now</span>
+            </a>
+            <a href="https://wa.me/YOUR_NUMBER?text=Book%20Table" class="bg-white p-6 rounded-[2rem] shadow-lg flex flex-col items-center gap-3 border border-slate-100">
+                <i data-lucide="laptop" class="text-tunis"></i>
+                <span class="font-black uppercase text-xs tracking-widest">Work Desk</span>
+            </a>
+        </div>
+
+        <section id="menu-highlight" class="p-8 rounded-[2.5rem] border-2 border-dashed border-tunis/30 text-center">
+            <p class="text-xs font-black uppercase tracking-widest opacity-50 mb-2">Chef's Special</p>
+            <h4 id="special-name" class="text-3xl font-bold italic uppercase">Island Acai Bowl</h4>
+            <p id="special-desc" class="text-sm opacity-70 mt-2">Organic Ella fruits with house-made granola.</p>
+        </section>
+
+    </main>
+
+    <script>
+        function syncVibe() {
+            const hour = new Date().getHours();
+            const body = document.getElementById('main-body');
+            const vibeStatus = document.getElementById('vibe-status');
+            const specialName = document.getElementById('special-name');
+            const specialDesc = document.getElementById('special-desc');
+            const iconContainer = document.getElementById('vibe-icon');
+
+            if (hour >= 16 || hour < 6) {
+                // Night Mode
+                body.className = 'night-mode pb-20 antialiased';
+                vibeStatus.innerText = 'Sunset Social';
+                specialName.innerText = 'Espresso Martinis';
+                specialDesc.innerText = '2-for-1 during Golden Hour (4PM-7PM).';
+                iconContainer.innerHTML = '<i data-lucide="moon" class="w-8 h-8 text-yellow-400"></i>';
+            } else {
+                // Day Mode
+                body.className = 'day-mode pb-20 antialiased';
+                vibeStatus.innerText = 'Coffee & Chill';
+                specialName.innerText = 'Island Acai Bowl';
+                specialDesc.innerText = 'Organic Ella fruits with house-made granola.';
+                iconContainer.innerHTML = '<i data-lucide="sun" class="w-8 h-8 text-tunis"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        syncVibe();
+        // Check vibe every minute
+        setInterval(syncVibe, 60000);
+    </script>
+</body>
+</html>
